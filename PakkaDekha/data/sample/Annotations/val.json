@@ -1,0 +1,1154 @@
+[
+ {
+  "image": "practice_val_00000.jpg",
+  "question": "What colour is the bag?",
+  "answers": [
+   {
+    "answer": "yellow",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "yellow",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "yellow",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "yellow",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "yellow",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "yellow",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "yellow",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "yellow",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "yellow",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "yellow",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "other",
+  "answerable": 1
+ },
+ {
+  "image": "practice_val_00001.jpg",
+  "question": "What does the label on the bottle say?",
+  "answers": [
+   {
+    "answer": "salt",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "salt",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "salt",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "salt",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "salt",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "salt",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "salt",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "salt",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "salt",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "salt",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "other",
+  "answerable": 1
+ },
+ {
+  "image": "practice_val_00002.jpg",
+  "question": "What is this?",
+  "answers": [
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "other",
+  "answerable": 1
+ },
+ {
+  "image": "practice_val_00003.jpg",
+  "question": "What is this?",
+  "answers": [
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "other",
+  "answerable": 1
+ },
+ {
+  "image": "practice_val_00004.jpg",
+  "question": "What is this?",
+  "answers": [
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "other",
+  "answerable": 1
+ },
+ {
+  "image": "practice_val_00005.jpg",
+  "question": "What colour is the cup?",
+  "answers": [
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "other",
+  "answerable": 1
+ },
+ {
+  "image": "practice_val_00006.jpg",
+  "question": "What is this?",
+  "answers": [
+   {
+    "answer": "can",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "can",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "can",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "can",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "can",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "can",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "can",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "can",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "can",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "can",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "other",
+  "answerable": 1
+ },
+ {
+  "image": "practice_val_00007.jpg",
+  "question": "What colour is the bottle?",
+  "answers": [
+   {
+    "answer": "white",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "white",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "white",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "white",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "white",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "white",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "white",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "white",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "white",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "white",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "other",
+  "answerable": 1
+ },
+ {
+  "image": "practice_val_00008.jpg",
+  "question": "What colour is the bottle?",
+  "answers": [
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "other",
+  "answerable": 1
+ },
+ {
+  "image": "practice_val_00009.jpg",
+  "question": "What colour is the book?",
+  "answers": [
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "blue",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "other",
+  "answerable": 1
+ },
+ {
+  "image": "practice_val_00010.jpg",
+  "question": "What does the label on the bag say?",
+  "answers": [
+   {
+    "answer": "salt",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "salt",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "salt",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "salt",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "salt",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "salt",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "salt",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "salt",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "salt",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "salt",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "other",
+  "answerable": 1
+ },
+ {
+  "image": "practice_val_00011.jpg",
+  "question": "What does the label on the can say?",
+  "answers": [
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "other",
+  "answerable": 1
+ },
+ {
+  "image": "practice_val_00012.jpg",
+  "question": "What does the label on the bag say?",
+  "answers": [
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "unanswerable",
+  "answerable": 0
+ },
+ {
+  "image": "practice_val_00013.jpg",
+  "question": "What is this?",
+  "answers": [
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "other",
+  "answerable": 1
+ },
+ {
+  "image": "practice_val_00014.jpg",
+  "question": "What does the label on the bottle say?",
+  "answers": [
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "unanswerable",
+  "answerable": 0
+ },
+ {
+  "image": "practice_val_00015.jpg",
+  "question": "What is this?",
+  "answers": [
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "bottle",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "other",
+  "answerable": 1
+ },
+ {
+  "image": "practice_val_00016.jpg",
+  "question": "What is this?",
+  "answers": [
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "cup",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "other",
+  "answerable": 1
+ },
+ {
+  "image": "practice_val_00017.jpg",
+  "question": "What does the label on the can say?",
+  "answers": [
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "unanswerable",
+  "answerable": 0
+ },
+ {
+  "image": "practice_val_00018.jpg",
+  "question": "What does the label on the book say?",
+  "answers": [
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "other",
+  "answerable": 1
+ },
+ {
+  "image": "practice_val_00019.jpg",
+  "question": "What does the label on the cup say?",
+  "answers": [
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "unanswerable",
+  "answerable": 0
+ },
+ {
+  "image": "practice_val_00020.jpg",
+  "question": "What does the label on the book say?",
+  "answers": [
+   {
+    "answer": "soap",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "soap",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "soap",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "soap",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "soap",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "soap",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "soap",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "soap",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "soap",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "soap",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "other",
+  "answerable": 1
+ },
+ {
+  "image": "practice_val_00021.jpg",
+  "question": "What does the label on the book say?",
+  "answers": [
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "unanswerable",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "unanswerable",
+  "answerable": 0
+ },
+ {
+  "image": "practice_val_00022.jpg",
+  "question": "What does the label on the book say?",
+  "answers": [
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "milk",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "other",
+  "answerable": 1
+ },
+ {
+  "image": "practice_val_00023.jpg",
+  "question": "What is this?",
+  "answers": [
+   {
+    "answer": "can",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "can",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "can",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "can",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "can",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "can",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "can",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "can",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "can",
+    "answer_confidence": "yes"
+   },
+   {
+    "answer": "can",
+    "answer_confidence": "yes"
+   }
+  ],
+  "answer_type": "other",
+  "answerable": 1
+ }
+]
