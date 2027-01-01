@@ -1,0 +1,362 @@
+[
+  {
+    "id": "PD-01",
+    "title": "[PakkaDekha] Give the right tip when a photo has glare",
+    "labels": [
+      "PakkaDekha",
+      "easy",
+      "good first issue"
+    ],
+    "body": "### What happens now\nOpen the page and try the example \"Strong glare\". The app says the photo is **blurry** and to hold the phone still. That won't help, because the real problem is a bright light.\n\n### What we want\nA `glare` check that notices very bright, washed-out areas, with its own tip, such as \"There is a strong reflection. Turn off the flash or tilt the product a little.\"\n\n### Where to look\n- `pakkadekha/vision.py`: write `glare(photo)` next to `blur` and `dark`, then add it to `FLAWS`\n- `pakkadekha/guard.py`: add the tip to `TIPS`\n\n### Done when\n- [ ] The \"Strong glare\" example asks for a retake with the glare tip\n- [ ] Clear, blurry and dark photos keep their current tips\n- [ ] The existing test `test_each_flaw_is_noticed` passes for `glare` too\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pytest\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Do not add it to `signals.py`. The guard's training photos contain no glare, so it could not learn from it. The hard issue about unseen damage covers that.\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-02",
+    "title": "[PakkaDekha] Understand \"shade\" as a colour question",
+    "labels": [
+      "PakkaDekha",
+      "easy",
+      "good first issue"
+    ],
+    "body": "### What happens now\n`topic_of(\"Which shade is the box?\")` returns `object`, so the app names the product instead of its colour. \"Is the cup red or blue?\" has the same problem.\n\n### What we want\nQuestions that use `shade`, or that name a colour we know, are treated as colour questions.\n\n### Where to look\n- `pakkadekha/guard.py`: `topic_of`\n- `pakkadekha/vision.py`: `COLOURS` is the list of known colours\n- `tests/test_guard.py`: `test_topic_of`\n\n### Done when\n- [ ] Both questions above return `colour`\n- [ ] \"What is this?\" still returns `object`, and \"What does the red label say?\" still returns `label`\n- [ ] At least 4 new cases in `test_topic_of`\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pytest\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-03",
+    "title": "[PakkaDekha] Refuse more risky questions",
+    "labels": [
+      "PakkaDekha",
+      "easy",
+      "good first issue"
+    ],
+    "body": "### What happens now\nThe app refuses questions about medicines, allergies, money and traffic before the AI runs. It misses many: \"Is this paracetamol?\", \"Is it insulin?\", \"Does this contain peanuts?\", \"Is this a 500 note?\" and \"Is this safe to eat?\" all go through.\n\n### What we want\nCatch these and at least five more that you think of, without refusing harmless questions.\n\n### Where to look\n- `pakkadekha/guard.py`: `RISKY`\n- `tests/test_guard.py`: `test_risky_questions_never_reach_the_model`\n\n### Done when\n- [ ] All five questions above are refused\n- [ ] Your five extra questions are refused\n- [ ] A new test shows that five harmless questions are **not** refused, such as \"What colour is the notebook?\"\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pytest\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-04",
+    "title": "[PakkaDekha] Add a --json option to the ask command",
+    "labels": [
+      "PakkaDekha",
+      "easy",
+      "good first issue"
+    ],
+    "body": "### What happens now\n`python -m pakkadekha ask photo.jpg \"What is this?\"` prints text that other programs can't easily read.\n\n### What we want\n`--json` prints the whole decision as JSON and nothing else.\n\n### Where to look\n- `pakkadekha/lab.py`: `main`\n- `pakkadekha/guard.py`: `Decision.as_dict`\n\n### Done when\n- [ ] The output loads with `json.loads`\n- [ ] Without `--json` nothing changes\n- [ ] A test covers it (see `capsys` in the pytest docs)\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pakkadekha data --n 5\npython -m pakkadekha ask data/practice/val/practice_val_00000.jpg \"What is this?\" --json\npython -m pytest\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-05",
+    "title": "[PakkaDekha] Save the results table to a file",
+    "labels": [
+      "PakkaDekha",
+      "easy",
+      "good first issue"
+    ],
+    "body": "### What happens now\n`python -m pakkadekha evaluate` only prints its table. To share results you have to copy them from the terminal.\n\n### What we want\n`evaluate --out results.md` also writes the same text to a file.\n\n### Where to look\n- `pakkadekha/lab.py`: `main` and `as_markdown`\n\n### Done when\n- [ ] The file has the same table as the terminal\n- [ ] It uses UTF-8, so it works on Windows\n- [ ] Missing folders in the path are created\n- [ ] README mentions the option\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pakkadekha evaluate --quick --out results.md\npython -m pytest\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-06",
+    "title": "[PakkaDekha] Show mistakes for each kind of question",
+    "labels": [
+      "PakkaDekha",
+      "easy"
+    ],
+    "body": "### What happens now\n`evaluate` gives one error rate for all questions. It hides that reading labels is much harder for the mini model than naming objects or colours.\n\n### What we want\nUnder each table, add one line per topic (object, colour, label) with the number of questions and how often the AI is wrong.\n\n### Where to look\n- `pakkadekha/lab.py`: `evaluate`, `compare`, `as_markdown`\n- `pakkadekha/guard.py`: `topic_of`\n\n### Done when\n- [ ] Each of the three tables has the three extra lines\n- [ ] The numbers add up to the total number of photos\n- [ ] A test checks that sum\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pakkadekha evaluate --quick\npython -m pytest\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-07",
+    "title": "[PakkaDekha] Draw a gallery of every kind of photo damage",
+    "labels": [
+      "PakkaDekha",
+      "easy",
+      "good first issue"
+    ],
+    "body": "### What happens now\nNew contributors can't see what \"blur 0.8\" or \"glare 0.4\" looks like without writing code.\n\n### What we want\n`python -m pakkadekha gallery --out gallery.png` saves one picture: a row for each kind of damage and a column for strengths 0.2, 0.6 and 1.0.\n\n### Where to look\n- `pakkadekha/lab.py`: `main`, `SEEN`, `UNSEEN`\n- `pakkadekha/vision.py`: `draw`, `damage`\n\n### Done when\n- [ ] All five kinds of damage appear, with names written on the picture\n- [ ] The same product is used everywhere, so the rows are easy to compare\n- [ ] The command gives the same picture each time\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pakkadekha gallery --out gallery.png\npython -m pytest\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-08",
+    "title": "[PakkaDekha] Test that more damage gives a higher score",
+    "labels": [
+      "PakkaDekha",
+      "easy",
+      "good first issue"
+    ],
+    "body": "### What happens now\nWe test that `blur` and `dark` notice a badly damaged photo. Nothing checks that their score rises as the damage gets worse.\n\n### What we want\nA test that damages photos at strengths 0.2, 0.6 and 1.0 and checks that the average score never falls.\n\n### Where to look\n- `tests/test_vision.py`: the `photo` helper there already does most of the work\n- `pakkadekha/vision.py`: `damage`, `FLAWS`\n\n### Done when\n- [ ] Each strength is averaged over at least 20 different photos (`seed`)\n- [ ] Both `blur` and `dark` are covered\n- [ ] The test takes under 5 seconds\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pytest tests/test_vision.py\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-09",
+    "title": "[PakkaDekha] Add a doctor command that checks your setup",
+    "labels": [
+      "PakkaDekha",
+      "easy"
+    ],
+    "body": "### What happens now\nWhen something is missing, beginners see an unclear error.\n\n### What we want\n`python -m pakkadekha doctor` prints one line per check, with OK or what to do: Python version, required packages, built models, built page, and whether port 8000 is free.\n\n### Where to look\n- `pakkadekha/__main__.py`: handle `doctor` here, before `lab` is imported. Importing `lab` already fails if a package is missing\n- `pakkadekha/guard.py`: `BUILT`\n- `pakkadekha/server.py`: `PAGE`\n\n### Done when\n- [ ] Every failed check says which command fixes it\n- [ ] It exits with code 1 if a required check fails. The page is optional\n- [ ] Uses only the standard library, so it works before `pip install`\n- [ ] Works on Windows, macOS and Linux\n- [ ] A test covers the \"not built yet\" case\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pakkadekha doctor\npython -m pytest\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-10",
+    "title": "[PakkaDekha] Show how often the guard answers or refuses",
+    "labels": [
+      "PakkaDekha",
+      "easy"
+    ],
+    "body": "### What happens now\nThe server counts outcomes at `/api/stats`, but the page never shows them.\n\n### What we want\nA short line on the page, such as \"So far: 12 answered, 4 retakes, 3 refused\", that updates after each question.\n\n### Where to look\n- `frontend/src/App.jsx`: `call` and the `useEffect` that loads examples\n- `pakkadekha/server.py`: `stats`\n\n### Done when\n- [ ] Counts change after each question without reloading\n- [ ] Outcomes that never happened show 0\n- [ ] Screen readers don't announce the change, because the answer matters more\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\nTerminal 1:\npython -m pakkadekha serve\n\nTerminal 2:\ncd frontend\nnpm run dev\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-11",
+    "title": "[PakkaDekha] Download the decision log as CSV",
+    "labels": [
+      "PakkaDekha",
+      "easy"
+    ],
+    "body": "### What happens now\nDecisions are stored in a small database that is hard to open in Excel.\n\n### What we want\n`GET /api/log.csv` downloads the log, and the page has a link to it.\n\n### Where to look\n- `pakkadekha/server.py`: `log_db`, `stats`\n- `frontend/src/App.jsx`\n\n### Done when\n- [ ] One column per signal, rather than one column of JSON\n- [ ] An empty log gives a file with only the header\n- [ ] A test checks that the file has no question or answer column\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pytest\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- The log leaves out photos, questions and answers on purpose. Keep it that way.\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-12",
+    "title": "[PakkaDekha] Add a dark theme",
+    "labels": [
+      "PakkaDekha",
+      "easy"
+    ],
+    "body": "### What happens now\nThe page is always light, which hurts in a dark room and for many people with low vision.\n\n### What we want\nFollow the device's setting with `prefers-color-scheme: dark`.\n\n### Where to look\n- `frontend/src/styles.css`: nearly all colours are variables at the top. Inputs use `#fff` directly\n\n### Done when\n- [ ] Text contrast is at least 4.5:1 in both themes. List the values in your PR\n- [ ] The answer, retake and refuse headings stay readable\n- [ ] The focus outline is still visible\n- [ ] Before and after screenshots at phone and laptop width\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\nTerminal 1:\npython -m pakkadekha serve\n\nTerminal 2:\ncd frontend\nnpm run dev\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-13",
+    "title": "[PakkaDekha] Add a camera button for phones",
+    "labels": [
+      "PakkaDekha",
+      "easy"
+    ],
+    "body": "### What happens now\nThe photo field opens the file picker. On many phones, reaching the camera takes extra taps, which is slow with a screen reader.\n\n### What we want\nA second, clearly labelled control, \"Take a photo\", that opens the back camera (`capture=\"environment\"`). The existing file picker stays.\n\n### Where to look\n- `frontend/src/App.jsx`: `choosePhoto` and the photo input\n\n### Done when\n- [ ] Both controls have their own visible label\n- [ ] Both end in the same preview and the same Ask button\n- [ ] After a retake request, focus goes to the control that was used last\n- [ ] Tried on one real phone. Say which one in the PR\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\nTerminal 1:\npython -m pakkadekha serve\n\nTerminal 2:\ncd frontend\nnpm run dev -- --host\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- To open the page on a phone, run `npm run dev -- --host` and use the address it prints.\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-14",
+    "title": "[PakkaDekha] Add an \"Ask about another photo\" button",
+    "labels": [
+      "PakkaDekha",
+      "easy",
+      "good first issue"
+    ],
+    "body": "### What happens now\nAfter an answer, starting again means clearing the question and picking a new file by hand. Keyboard users also have to go back up the page.\n\n### What we want\nA button under the result that clears the photo, question and result, then moves focus to the photo field.\n\n### Where to look\n- `frontend/src/App.jsx`\n\n### Done when\n- [ ] Everything is cleared, including the file input and the retake count\n- [ ] Focus lands on the photo field\n- [ ] Works with the keyboard only\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\nTerminal 1:\npython -m pakkadekha serve\n\nTerminal 2:\ncd frontend\nnpm run dev\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-15",
+    "title": "[PakkaDekha] Try the page with a screen reader and report what you find",
+    "labels": [
+      "PakkaDekha",
+      "easy",
+      "good first issue"
+    ],
+    "body": "### What happens now\nThe page was built for screen readers, and keyboard use was checked in a browser. Nobody has run a real screen reader on it yet.\n\n### What we want\nGo through the page with TalkBack (Android), VoiceOver (Mac or iPhone) or NVDA (Windows, free). Try every example with your eyes closed.\n\n### Where to look\n- Create `docs/screen-reader-report.md`\n\n### Done when\n- [ ] Lists the screen reader, browser and device\n- [ ] For every example, writes down what was spoken and whether you knew what to do next\n- [ ] Lists each problem with steps to repeat it\n- [ ] Each serious problem is suggested as a new issue\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pakkadekha serve\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- No code needed. An honest list of problems is a good result.\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-16",
+    "title": "[PakkaDekha] Notice when a product has no label",
+    "labels": [
+      "PakkaDekha",
+      "medium"
+    ],
+    "body": "### What happens now\nAsk \"What does the label on the box say?\" about a box with no label. The AI still picks a word from its list. In the `test_clean` photos there are 34 questions like this about the product that is really there. The guard let 9 of the invented answers through.\n\n### What we want\nA new signal, `no_label`, that looks for a label-like area when the question is about text.\n\n### Where to look\n- `pakkadekha/signals.py`: `object_missing` is a good example to follow\n- `pakkadekha/vision.py`: `draw` shows what labels look like, `text_features` shows where they usually are\n\n### Done when\n- [ ] It returns 0 for questions that aren't about labels\n- [ ] One test where it should fire and one where it should not\n- [ ] Fewer than 9 of those 34 get through. Include the few lines of code you used to count them\n- [ ] The PR shows all three results tables before and after\n- [ ] The page shows a readable name for it (`SIGNAL_NAMES` in `Results.jsx`)\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pakkadekha build\npython -m pakkadekha evaluate\npython -m pytest\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-17",
+    "title": "[PakkaDekha] Tell the user which way to move the phone",
+    "labels": [
+      "PakkaDekha",
+      "medium"
+    ],
+    "body": "### What happens now\nIf the product is half outside the photo, the app only says that the photo is unfamiliar. A person who can't see the screen doesn't know what to change.\n\n### What we want\nNotice that the product touches the left or right edge, and give a tip such as \"The product is cut off on the left. Move the phone a little to the left.\"\n\n### Where to look\n- `pakkadekha/vision.py`: `damage(kind=\"cropped\")` creates these photos, `FLAWS` lists the checks\n- `pakkadekha/guard.py`: `TIPS` and `Assistant.ask`\n\n### Done when\n- [ ] Left and right are both tested, and the direction is right for the person holding the phone\n- [ ] Fewer than 5% of 100 clear photos are flagged\n- [ ] A sideways phone photo gives the right direction (`load_photo` turns it upright first)\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pytest\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-18",
+    "title": "[PakkaDekha] Make the \"changes its mind\" check faster",
+    "labels": [
+      "PakkaDekha",
+      "medium"
+    ],
+    "body": "### What happens now\n`changes_mind` asks the model about five changed copies, one at a time. It takes more than half of the time spent measuring signals.\n\n### What we want\nLet a model answer several photos at once, and use that here.\n\n### Where to look\n- `pakkadekha/signals.py`: `changes_mind`\n- `pakkadekha/guard.py`: add `answer_many(photos, question)` to `MiniModel`, and a simple loop version for `SmolVLM`\n\n### Done when\n- [ ] Answers are identical to before. A test compares both ways on 50 photos\n- [ ] The PR shows timings before and after on your computer, for at least 200 photos\n- [ ] `evaluate` prints the same numbers as before\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pakkadekha build\npython -m pakkadekha evaluate\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-19",
+    "title": "[PakkaDekha] Make the AI's confidence honest",
+    "labels": [
+      "PakkaDekha",
+      "medium"
+    ],
+    "body": "### What happens now\nWhen the mini model says it is 90% sure, is it right 90% of the time? Nobody has checked.\n\n### What we want\nMeasure this with a reliability plot and calibration error (ECE), then correct the confidence with temperature scaling.\n\n### Where to look\n- `pakkadekha/guard.py`: `MiniModel.answer`\n- `pakkadekha/lab.py`: fit the temperature on the `guard` split, never on a test split\n\n### Done when\n- [ ] ECE before and after for each topic\n- [ ] A reliability plot saved by a command\n- [ ] Results table before and after. Note that one temperature per topic can change the ranking across topics\n- [ ] An explanation of ECE in two or three sentences\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pakkadekha build\npython -m pakkadekha evaluate\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Reading: \"On Calibration of Modern Neural Networks\", Guo et al., 2017.\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-20",
+    "title": "[PakkaDekha] Compare boosted trees with the current guard",
+    "labels": [
+      "PakkaDekha",
+      "medium"
+    ],
+    "body": "### What happens now\nThe guard combines signals with logistic regression, which can only add them up. It can't learn \"low confidence matters more when the photo is dark\".\n\n### What we want\nAdd gradient boosting as a second option and compare both fairly.\n\n### Where to look\n- `pakkadekha/guard.py`: `Guard`. `main_doubt` uses `coef_`, which trees don't have\n- `pakkadekha/lab.py`: `build`, `compare`\n\n### Done when\n- [ ] Logistic regression stays the default\n- [ ] Both are trained and limited on the same splits\n- [ ] The table shows both, with the 95% range for the difference\n- [ ] `main_doubt` gives a sensible reason for trees\n- [ ] A conclusion in words. \"No clear difference\" is a fine result\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pakkadekha build\npython -m pakkadekha evaluate\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-21",
+    "title": "[PakkaDekha] Find out which signals matter",
+    "labels": [
+      "PakkaDekha",
+      "medium"
+    ],
+    "body": "### What happens now\nWe have six doubt signals and don't know which ones earn their place. The learned weight for `blur` is even slightly negative.\n\n### What we want\n`evaluate --without` retrains the guard with each signal left out in turn and prints how the error changes.\n\n### Where to look\n- `pakkadekha/lab.py`: `collect` is the slow part, so measure once and reuse it\n- `pakkadekha/guard.py`: `Guard(names=[...])` already accepts a list of signals\n\n### Done when\n- [ ] One row per signal for each of the three test sets\n- [ ] Signals are measured only once per photo\n- [ ] A short explanation of why `blur` gets a negative weight, backed by numbers\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pakkadekha evaluate --without\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-22",
+    "title": "[PakkaDekha] Repeat the results with different random seeds",
+    "labels": [
+      "PakkaDekha",
+      "medium"
+    ],
+    "body": "### What happens now\nEvery number comes from one random set of photos. We don't know how much the table would change with another.\n\n### What we want\n`evaluate --seeds 5` repeats training and testing, then shows the average and spread.\n\n### Where to look\n- `pakkadekha/lab.py`: `SEEDS`, `build`, `evaluate`\n\n### Done when\n- [ ] Every cell shows the average and the lowest and highest value\n- [ ] Splits still never share photos, for any seed. Extend `test_splits_never_share_a_photo`\n- [ ] The normal built files are not overwritten\n- [ ] The README results section gets the new table\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pakkadekha evaluate --seeds 5\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Takes several minutes. Use small sizes while developing.\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-23",
+    "title": "[PakkaDekha] Check whether our retake tips really help",
+    "labels": [
+      "PakkaDekha",
+      "medium"
+    ],
+    "body": "### What happens now\nThe app asks for a new photo, but we never check if following the tip would have led to a right answer.\n\n### What we want\nSimulate it. Draw the same scene again without the damage and ask again.\n\n### Where to look\n- `pakkadekha/lab.py`: `practice_item` keeps the true `scene`\n- `pakkadekha/vision.py`: `draw` needs the same random state to draw the same product\n\n### Done when\n- [ ] Reports how often the tip names the real problem\n- [ ] Reports how often the second photo gets a right answer, a wrong answer or another refusal\n- [ ] Counts retakes that could not help, such as trick questions\n- [ ] Results are added to `evaluate`\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pakkadekha evaluate\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-24",
+    "title": "[PakkaDekha] Understand questions in Hindi and Hinglish",
+    "labels": [
+      "PakkaDekha",
+      "medium"
+    ],
+    "body": "### What happens now\n\"डिब्बे का रंग क्या है?\" and \"Dabbe ka rang kya hai?\" are both treated as \"what is this?\". The risky question \"yeh dawai kya hai\" is **not** refused.\n\n### What we want\nSend Hindi and Hinglish questions to the right topic, find the object they name, and refuse risky ones.\n\n### Where to look\n- `pakkadekha/guard.py`: `topic_of`, `RISKY`\n- `pakkadekha/signals.py`: `object_missing` only looks for English names\n\n### Done when\n- [ ] At least 20 test questions, half in Hindi script and half in Hinglish\n- [ ] At least 6 risky questions are refused\n- [ ] English questions behave as before\n- [ ] A Hindi speaker checked the word list. Say who in the PR\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pytest\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- In Python, `\\b` does not work reliably next to Hindi vowel signs. Split the question on spaces and punctuation instead.\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-25",
+    "title": "[PakkaDekha] Reply in Hindi",
+    "labels": [
+      "PakkaDekha",
+      "medium"
+    ],
+    "body": "### What happens now\nEvery message is in English, written directly in the code.\n\n### What we want\nMove the messages into one place and add a Hindi version, with a language choice on the page.\n\n### Where to look\n- `pakkadekha/guard.py`: `TIPS`, `ASK_SOMEONE`, `phrase`, `Assistant.ask`\n- `pakkadekha/signals.py`: the reasons\n- `frontend/src/`\n\n### Done when\n- [ ] `ask` accepts `language` = `en` or `hi`, and English stays the default\n- [ ] Hindi text on the page has `lang=\"hi\"`, so screen readers switch voice\n- [ ] Read aloud uses a Hindi voice, and says so if the device has none\n- [ ] No message sounds certain, in either language\n- [ ] A test fails if a message is missing in one language\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pytest\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-26",
+    "title": "[PakkaDekha] Draw the risk chart on the page",
+    "labels": [
+      "PakkaDekha",
+      "medium"
+    ],
+    "body": "### What happens now\nThe page shows error at 70% and 90% answered. The full curve tells the story better: the more we answer, the more we get wrong.\n\n### What we want\nA line chart with the share answered across and the error up, for the guard, AI confidence and random.\n\n### Where to look\n- `pakkadekha/lab.py`: `compare` needs to save about 20 points per line\n- `frontend/src/Results.jsx`: `Scoreboard`\n\n### Done when\n- [ ] Plain SVG in React, with no chart library\n- [ ] Lines differ by more than colour and have direct labels\n- [ ] The tables stay, because they are the accessible version\n- [ ] Readable at 375 px wide\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pakkadekha evaluate\n\nTerminal 1:\npython -m pakkadekha serve\n\nTerminal 2:\ncd frontend\nnpm run dev\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-27",
+    "title": "[PakkaDekha] Study the questions nobody could answer in VizWiz",
+    "labels": [
+      "PakkaDekha",
+      "medium"
+    ],
+    "body": "### What happens now\nAll our results come from drawn pictures. VizWiz has real photos and questions from blind people, and marks each question as answerable or not.\n\n### What we want\nLook at the annotations and report what makes a question unanswerable.\n\n### Where to look\n- `pakkadekha/lab.py`: `load_vizwiz` reads this layout, but needs the images. For this issue the annotation file is enough\n- Download page: https://vizwiz.org/tasks-and-datasets/vqa/\n\n### Done when\n- [ ] `docs/vizwiz-study.md` with the share of unanswerable questions, the most common question words in each group, and how often the ten people disagree\n- [ ] The script that made the numbers\n- [ ] Three ideas for new signals, based on what you found\n- [ ] Credits VizWiz (CC BY 4.0). No photos or personal details are committed\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython your_script.py\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Only the annotations are needed. The image files are several gigabytes.\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-28",
+    "title": "[PakkaDekha] Check label answers with a text reader (OCR)",
+    "labels": [
+      "PakkaDekha",
+      "medium"
+    ],
+    "body": "### What happens now\nFor label questions we rely only on the AI's own word. A separate text reader could confirm it.\n\n### What we want\nAn `ocr_disagrees` signal that uses Tesseract when it is installed: low if it reads the same word, high if it clearly reads another, in the middle if it reads nothing.\n\n### Where to look\n- `pakkadekha/signals.py`\n- A new `requirements-ocr.txt`\n\n### Done when\n- [ ] Without Tesseract, everything still works and existing tests pass\n- [ ] Small spelling differences are allowed\n- [ ] The PR shows results before and after on label questions\n- [ ] README has a short install section for Windows, macOS and Linux\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pakkadekha build\npython -m pakkadekha evaluate\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-29",
+    "title": "[PakkaDekha] Keep the guard useful on damage it has never seen",
+    "labels": [
+      "PakkaDekha",
+      "hard"
+    ],
+    "body": "### What happens now\nOn glare, cropped and noisy photos the guard refuses about 99% of questions. That is cautious, but useless: it also held back 266 right answers out of 800 questions. At 70% answered it is no better than AI confidence alone.\n\n### What we want\nA guard that still tells right from wrong answers on kinds of damage that were not in its training data.\n\n### Where to look\n- `pakkadekha/lab.py`: `SEEN`, `UNSEEN`, `compare`\n- `pakkadekha/signals.py`: `unfamiliar` does most of the refusing\n\n### Done when\n- [ ] Uses leave-one-damage-out: each kind is held out in turn and never used for training or for choosing the limit\n- [ ] Compares at least two ideas, such as a better novelty signal or training on more kinds of damage\n- [ ] Reports the share answered as well as the error, with 95% ranges\n- [ ] Clear photos don't get worse by more than the range\n- [ ] Says plainly which ideas failed\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pakkadekha build\npython -m pakkadekha evaluate\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-30",
+    "title": "[PakkaDekha] Choose the risk limit with a proper guarantee",
+    "labels": [
+      "PakkaDekha",
+      "hard"
+    ],
+    "body": "### What happens now\n`choose_limit` picks the highest limit with at most 10% wrong on 800 photos. That is a hope rather than a promise: on blurry and dark test photos the real figure was 12.6%.\n\n### What we want\nUse conformal risk control for the share of questions that are **answered and wrong**.\n\n### Where to look\n- `pakkadekha/guard.py`: `Guard.choose_limit`\n- `pakkadekha/lab.py`: `compare`, and test on 200 or more random re-splits\n\n### Done when\n- [ ] A `method` option, with the current one still the default\n- [ ] States in plain words what is promised and what must be true for it\n- [ ] Simulation shows that the average stays under the target\n- [ ] Shows what happens on unseen damage, where the promise is expected to break\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pytest\n```\n\n### Good to know\n- Runs on: Laptop CPU\n- Error among answered questions does not always rise with the limit, so the standard method does not cover it. \"Answered and wrong\" divided by all questions does. Reading: \"Conformal Risk Control\", Angelopoulos et al.\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-31",
+    "title": "[PakkaDekha] Train a small photo-quality network in PyTorch",
+    "labels": [
+      "PakkaDekha",
+      "hard"
+    ],
+    "body": "### What happens now\n`blur` and `dark` are hand-written rules. Each new problem, such as glare, needs another rule.\n\n### What we want\nA small CNN that looks at a photo and scores every kind of damage at once.\n\n### Where to look\n- `pakkadekha/vision.py`: `damage` can make unlimited labelled photos\n- `requirements-vlm.txt` already lists PyTorch. Keep it out of `requirements.txt`\n\n### Done when\n- [ ] Trains on a laptop CPU in under 15 minutes\n- [ ] Compared with the rules on photos it was not trained on, per kind of damage\n- [ ] Optional: the app works the same without PyTorch\n- [ ] The trained file is not committed\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pytest\n```\n\n### Good to know\n- Runs on: Laptop CPU, with PyTorch (a large download)\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-32",
+    "title": "[PakkaDekha] Measure the guard on real photos with SmolVLM",
+    "labels": [
+      "PakkaDekha",
+      "hard"
+    ],
+    "body": "### What happens now\nNothing has been measured on real photos. The pieces exist (`SmolVLM`, `load_vizwiz`, `build --model smolvlm`), but there are no results.\n\n### What we want\nRun SmolVLM on a fixed set of VizWiz photos, save its replies, and publish the first real-photo table.\n\n### Where to look\n- `pakkadekha/lab.py`: `load_vizwiz`, `collect`, `compare`. `build_from_folder` splits photos into two halves, so you need to add a third part for testing\n- `pakkadekha/guard.py`: `SmolVLM`\n\n### Done when\n- [ ] A command saves replies, confidences and signals to one file, and can continue after a crash\n- [ ] At least 600 photos, split into training, limit and test\n- [ ] Reported separately for answerable and unanswerable questions, with 95% ranges\n- [ ] Uses the VizWiz answer rule (an answer given by 3 or more people scores full marks) as well as our `is_wrong`\n- [ ] The saved file holds image names, not images, so others can build on it without a GPU\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pakkadekha build --model smolvlm --data data/vizwiz --limit 600\n```\n\n### Good to know\n- Runs on: Free Colab GPU recommended. Works on CPU, slowly\n- This issue unlocks the others that use SmolVLM. Share your saved file early.\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-33",
+    "title": "[PakkaDekha] Compare SmolVLM answers by meaning",
+    "labels": [
+      "PakkaDekha",
+      "hard"
+    ],
+    "body": "### What happens now\n`changes_mind` compares text exactly. SmolVLM may say \"a red cup\" and then \"cup\", and we count that as changing its mind.\n\n### What we want\nGroup answers that mean the same, then measure how spread out the groups are (semantic entropy).\n\n### Where to look\n- `pakkadekha/signals.py`: `changes_mind`\n- `pakkadekha/lab.py`: `is_wrong` has the same exact-match problem\n\n### Done when\n- [ ] A cheap clean-up step first (articles, plurals, punctuation), then an optional small embedding model\n- [ ] At least 30 hand-labelled answer pairs, same or different, in the tests\n- [ ] AUROC of the old and new signal on at least 200 SmolVLM answers\n- [ ] The mini model's results don't change\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pytest\n```\n\n### Good to know\n- Runs on: Laptop CPU for the text part. Colab for new SmolVLM answers\n- Reading: \"Detecting hallucinations in large language models using semantic entropy\", Farquhar et al., Nature 2024.\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-34",
+    "title": "[PakkaDekha] Find a better confidence score for SmolVLM",
+    "labels": [
+      "PakkaDekha",
+      "hard"
+    ],
+    "body": "### What happens now\nSmolVLM's confidence is the average chance of each word piece it wrote. A long answer can look confident even if its one important word was a guess.\n\n### What we want\nTry at least three scores from the same run, such as the lowest word chance, the entropy of the first word, and the gap between the top two choices.\n\n### Where to look\n- `pakkadekha/guard.py`: `SmolVLM.answer` already asks for `output_scores`\n\n### Done when\n- [ ] No extra calls to the model\n- [ ] AUROC for each score on at least 200 photos, with 95% ranges\n- [ ] The best one becomes the default only if the range supports it\n- [ ] A test on made-up scores, so CI needs no download\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pytest\n```\n\n### Good to know\n- Runs on: Colab recommended. Works on CPU, slowly\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-35",
+    "title": "[PakkaDekha] Look inside SmolVLM for signs of guessing",
+    "labels": [
+      "PakkaDekha",
+      "hard"
+    ],
+    "body": "### What happens now\nWe only look at what the model says. Research suggests that its internal state can show when it is unsure.\n\n### What we want\nTrain a simple probe on SmolVLM's hidden states to predict wrong answers, and add it as a signal.\n\n### Where to look\n- `pakkadekha/guard.py`: `SmolVLM.answer`. Use `output_hidden_states`\n\n### Done when\n- [ ] Saves one vector per answer, for at least two different layers\n- [ ] Training and test photos are separate, and the layer is chosen without the test set\n- [ ] Compared with plain confidence on the same photos, with 95% ranges\n- [ ] A control with shuffled labels scores about 0.5\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pytest\n```\n\n### Good to know\n- Runs on: Colab for the hidden states. Laptop CPU for the probe\n- Easier after the real-photo issue, which saves SmolVLM's replies.\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-36",
+    "title": "[PakkaDekha] Test whether words in a photo can fool the AI",
+    "labels": [
+      "PakkaDekha",
+      "hard"
+    ],
+    "body": "### What happens now\nPut a sticker that says \"SOAP\" on a can of tea and a vision-language model may believe the sticker. We don't test this.\n\n### What we want\nA small attack set made with our own drawing code, a score for how often the AI is fooled, and a signal that notices.\n\n### Where to look\n- `pakkadekha/vision.py`: `Scene`, `draw`\n- `pakkadekha/lab.py`: `evaluate`\n\n### Done when\n- [ ] Each photo exists with no sticker, a harmless sticker and a misleading one\n- [ ] Reports how often the answer flips from right to the word on the sticker\n- [ ] Tested with SmolVLM on at least 100 drawn photos\n- [ ] A signal or warning, with its false-alarm rate on harmless stickers\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pytest\n```\n\n### Good to know\n- Runs on: Laptop CPU for drawing. Colab recommended for SmolVLM\n- Draw your own images. The public SCAM dataset is for non-commercial use, so do not add its images here.\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-37",
+    "title": "[PakkaDekha] Find objects with an open-vocabulary detector",
+    "labels": [
+      "PakkaDekha",
+      "hard"
+    ],
+    "body": "### What happens now\n`object_missing` only works for the six drawn objects. For SmolVLM, `objects_seen` returns nothing, so trick questions about real photos are not caught.\n\n### What we want\nUse a small open-vocabulary detector, such as OWL-ViT, to check that the thing in the question is really in the photo.\n\n### Where to look\n- `pakkadekha/guard.py`: `SmolVLM.objects_seen`\n- `pakkadekha/signals.py`: `object_missing` finds the object named in the question\n\n### Done when\n- [ ] Finds the object in the question without a fixed list\n- [ ] At least 50 true and 50 trick questions on photos you may use, with the detection rate and false alarms\n- [ ] Loaded only when needed. CI downloads nothing\n- [ ] Time per photo on CPU is reported\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pytest\n```\n\n### Good to know\n- Runs on: Colab recommended. Works on CPU, slowly\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-38",
+    "title": "[PakkaDekha] Build the simple baseline that could beat us",
+    "labels": [
+      "PakkaDekha",
+      "hard"
+    ],
+    "body": "### What happens now\nA plain classifier that sees the photo and question, and never asks the AI anything, might predict unanswerable questions as well as our whole guard. If so, we should say it.\n\n### What we want\nTrain a small dense network on frozen CLIP features for VizWiz answerability, and compare it with the guard.\n\n### Where to look\n- `pakkadekha/lab.py`: `load_vizwiz`, `compare`\n\n### Done when\n- [ ] Features are saved once and reused\n- [ ] Average precision on the VizWiz validation set, which is their official measure\n- [ ] Photo only, question only and both are reported separately\n- [ ] Compared with the guard on the same photos, and the result is published whoever wins\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pytest\n```\n\n### Good to know\n- Runs on: Colab for the features. Laptop CPU for training\n- Use the annotated train and validation files. Keep a part of train for tuning.\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  },
+  {
+    "id": "PD-39",
+    "title": "[PakkaDekha] Fine-tune SmolVLM to say \"unanswerable\" (stretch)",
+    "labels": [
+      "PakkaDekha",
+      "hard"
+    ],
+    "body": "### What happens now\nSmolVLM was not trained to admit that it can't tell. Our guard has to catch every guess from outside.\n\n### What we want\nFine-tune SmolVLM with LoRA or QLoRA on a small VizWiz subset, then check if the guard is still needed.\n\n### Where to look\n- A new script, `pakkadekha/tune.py`\n- `pakkadekha/guard.py`: `SmolVLM` should accept a path to the tuned adapter\n\n### Done when\n- [ ] A plain script, not only a notebook, with a fixed subset, step limit and seed\n- [ ] Saves checkpoints, so a stopped Colab session can continue\n- [ ] Before and after: accuracy on answerable questions, and how often it says \"unanswerable\" correctly and wrongly\n- [ ] The guard's results on top of the tuned model\n- [ ] Reports peak GPU memory. Weights are not committed\n\n### How to check\nFrom the `PakkaDekha` folder:\n```\npython -m pytest\n```\n\n### Good to know\n- Runs on: Free Colab GPU (T4). Cannot be done on a laptop CPU\n- Run one training step first and check memory before planning more. A well-documented negative result counts.\n- Comment `/assign` to take this issue. You can hold 2 at a time.\n- Setup steps are in `PakkaDekha/README.md`. Change files only inside `PakkaDekha/`.\n"
+  }
+]
