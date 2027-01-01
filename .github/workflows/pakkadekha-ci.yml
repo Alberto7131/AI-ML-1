@@ -1,0 +1,108 @@
+# Runs only when something in PakkaDekha/ changes. Other projects in this repo are not affected.
+# Don't make this a "required" check: it does not run on other projects' pull requests, so it would block them.
+name: PakkaDekha CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review] # the bot looks at a PR after this runs
+    paths:
+      - "PakkaDekha/**"
+      - ".github/workflows/pakkadekha-ci.yml"
+      - ".github/pakkadekha-bot/**"
+  push:
+    branches: [main]
+    paths:
+      - "PakkaDekha/**"
+      - ".github/workflows/pakkadekha-ci.yml"
+      - ".github/pakkadekha-bot/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pakkadekha-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: PakkaDekha
+
+jobs:
+  python:
+    name: Tests (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, python: "3.11" }
+          - { os: windows-latest, python: "3.13" }
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: PakkaDekha/requirements*.txt
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m ruff check .
+      - run: python -m pytest
+
+  page:
+    name: Web page builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: PakkaDekha/frontend
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: PakkaDekha/frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+
+  bot:
+    name: Bot tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: .github/pakkadekha-bot
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt pytest
+      - run: python -m pytest -q
+
+  scores:
+    name: Score files are written by the bot only
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          if [ "$AUTHOR" = "hitakshijoshi20072911" ]; then exit 0; fi
+          if ! git diff --quiet HEAD^1 HEAD -- scores; then
+            echo "::error::Please undo your changes in PakkaDekha/scores. The bot fills those files in."
+            exit 1
+          fi
