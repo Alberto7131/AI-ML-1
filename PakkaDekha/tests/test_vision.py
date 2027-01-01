@@ -22,6 +22,16 @@ def test_each_flaw_is_noticed(flaw):
     assert vision.FLAWS[flaw](photo(flaw)) > 0.5
 
 
+@pytest.mark.parametrize("flaw", list(vision.FLAWS))
+def test_more_damage_gives_higher_score(flaw):
+    scorer = vision.FLAWS[flaw]
+    means = [
+        float(np.mean([scorer(photo(flaw, strength=s, seed=seed)) for seed in range(20)]))
+        for s in (0.2, 0.6, 1.0)
+    ]
+    assert means[0] <= means[1] <= means[2]
+
+
 def test_every_damage_keeps_the_photo_size():
     for kind in ["none", "blur", "dark", "glare", "cropped", "noise"]:
         assert photo(kind).size == (vision.SIZE, vision.SIZE)
