@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+frontend/dist/
+built/
+data/practice/
+data/vizwiz/
+.env
+.DS_Store
+.vscode/
+.idea/

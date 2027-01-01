@@ -1,0 +1,6 @@
+# Optional: the real vision-language model. Adds about 1 GB or more of packages.
+-r requirements.txt
+torch>=2.4
+torchvision
+transformers>=4.50
+num2words
